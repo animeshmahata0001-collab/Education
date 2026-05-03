@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuickPrint – Xerox & Print Center, Jhargram</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #111010;
+  --paper: #f7f4ee;
+  --cream: #ede9df;
+  --red: #d63c2f;
+  --blue: #1a56cc;
+  --muted: #7a7570;
+  --white: #ffffff;
+  --border: #ddd8cf;
+  --success: #1a8a4a;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Instrument Sans', sans-serif; background: var(--paper); color: var(--ink); }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  background: var(--ink);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 6vw; height: 58px;
+}
+.logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.15rem; color: #fff; letter-spacing: -0.3px; }
+.logo span { color: var(--red); }
+.nav-links { display: flex; gap: 24px; align-items: center; }
+.nav-links a { color: #aaa; text-decoration: none; font-size: 0.83rem; font-weight: 500; transition: color .2s; }
+.nav-links a:hover { color: #fff; }
+.btn-order-nav {
+  background: var(--red); color: #fff !important; padding: 7px 20px;
+  border-radius: 5px; font-weight: 600 !important; font-size: 0.83rem !important;
+}
+
+/* ── HERO ── */
+.hero {
+  margin-top: 58px;
+  min-height: 88vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  overflow: hidden;
+}
+.hero-left {
+  background: var(--ink);
+  padding: 80px 6vw 80px 7vw;
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(214,60,47,0.15); border: 1px solid rgba(214,60,47,0.35);
+  color: var(--red); padding: 5px 14px; border-radius: 20px;
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+  margin-bottom: 28px; width: fit-content;
+}
+.hero-tag::before { content: '●'; font-size: 0.5rem; animation: blink 1.5s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 800; color: #fff; line-height: 1.08;
+  letter-spacing: -1.5px; margin-bottom: 20px;
+}
+.hero h1 em { color: var(--red); font-style: normal; }
+.hero-sub { color: #999; font-size: 1rem; line-height: 1.65; max-width: 400px; margin-bottom: 36px; }
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--red); color: #fff; padding: 14px 32px;
+  border-radius: 6px; font-weight: 600; font-size: 0.95rem;
+  text-decoration: none; transition: transform .2s, box-shadow .2s;
+  display: inline-block;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(214,60,47,0.4); }
+.btn-secondary {
+  background: transparent; color: #fff; padding: 14px 28px;
+  border-radius: 6px; font-weight: 500; font-size: 0.95rem;
+  text-decoration: none; border: 1px solid #444;
+  transition: border-color .2s, background .2s;
+}
+.btn-secondary:hover { border-color: #fff; background: rgba(255,255,255,0.05); }
+.hero-stats {
+  display: flex; gap: 36px; margin-top: 52px;
+  padding-top: 32px; border-top: 1px solid #222;
+}
+.stat-num { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; color: #fff; }
+.stat-label { font-size: 0.78rem; color: #666; margin-top: 2px; }
+
+.hero-right {
+  background: var(--cream);
+  display: flex; align-items: center; justify-content: center;
+  padding: 60px 5vw;
+  position: relative;
+}
+.hero-visual {
+  width: 100%; max-width: 420px;
+  background: var(--white);
+  border-radius: 16px;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.12);
+  overflow: hidden;
+  animation: floatUp 0.8s ease both;
+}
+@keyframes floatUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+.visual-header {
+  background: var(--ink); padding: 18px 24px;
+  display: flex; align-items: center; gap: 10px;
+}
+.visual-dots { display: flex; gap: 6px; }
+.visual-dots span { width: 10px; height: 10px; border-radius: 50%; }
+.visual-dots span:nth-child(1) { background: #ff5f57; }
+.visual-dots span:nth-child(2) { background: #febc2e; }
+.visual-dots span:nth-child(3) { background: #28c840; }
+.visual-title { color: #aaa; font-size: 0.78rem; margin-left: 6px; }
+.visual-body { padding: 24px; }
+.visual-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 14px; border-radius: 8px; margin-bottom: 10px;
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+}
+.visual-row .service-icon { font-size: 1.2rem; margin-right: 10px; }
+.visual-row .price { font-weight: 700; color: var(--red); }
+.visual-status {
+  display: inline-block; padding: 3px 10px; border-radius: 20px;
+  font-size: 0.7rem; font-weight: 600;
+}
+.status-ready { background: #e6f4ec; color: var(--success); }
+.status-processing { background: #fff3e0; color: #d4730a; }
+
+/* ── SERVICES ── */
+.services { padding: 90px 7vw; }
+.section-header { text-align: center; margin-bottom: 56px; }
+.section-tag {
+  display: inline-block; background: var(--cream); border: 1px solid var(--border);
+  color: var(--muted); padding: 5px 16px; border-radius: 20px;
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.section-header h2 {
+  font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 800; letter-spacing: -1px; line-height: 1.1;
+}
+.section-header p { color: var(--muted); margin-top: 12px; font-size: 0.95rem; }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+.service-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px 26px;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+  cursor: pointer;
+  position: relative; overflow: hidden;
+}
+.service-card::before {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+  background: var(--red);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .3s;
+}
+.service-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.1); border-color: #ccc; }
+.service-card:hover::before { transform: scaleX(1); }
+.service-emoji { font-size: 2.2rem; margin-bottom: 16px; display: block; }
+.service-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.05rem; margin-bottom: 6px; }
+.service-desc { color: var(--muted); font-size: 0.83rem; line-height: 1.55; margin-bottom: 16px; }
+.service-price { font-weight: 700; color: var(--red); font-size: 1rem; }
+.service-price small { font-weight: 400; color: var(--muted); font-size: 0.78rem; }
+
+/* ── ORDER SECTION ── */
+.order-section {
+  background: var(--ink);
+  padding: 90px 7vw;
+  position: relative; overflow: hidden;
+}
+.order-section::before {
+  content: 'ORDER';
+  position: absolute; right: -40px; top: 50%; transform: translateY(-50%);
+  font-family: 'Syne', sans-serif; font-size: 18rem; font-weight: 800;
+  color: rgba(255,255,255,0.02); white-space: nowrap; pointer-events: none;
+}
+.order-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+.order-info .section-tag { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.15); color: #aaa; }
+.order-info h2 { font-family: 'Syne', sans-serif; font-size: clamp(1.8rem,3.5vw,2.8rem); font-weight: 800; color: #fff; letter-spacing: -1px; margin-bottom: 18px; }
+.order-info p { color: #888; font-size: 0.95rem; line-height: 1.65; margin-bottom: 28px; }
+.how-steps { display: flex; flex-direction: column; gap: 20px; }
+.step { display: flex; gap: 16px; align-items: flex-start; }
+.step-num {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--red); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.85rem;
+  flex-shrink: 0; margin-top: 2px;
+}
+.step-text strong { display: block; color: #fff; font-size: 0.92rem; margin-bottom: 3px; }
+.step-text span { color: #777; font-size: 0.82rem; line-height: 1.5; }
+
+/* ORDER FORM */
+.order-form-wrap {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 36px 32px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+}
+.form-title {
+  font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.3rem;
+  margin-bottom: 6px;
+}
+.form-sub { color: var(--muted); font-size: 0.82rem; margin-bottom: 26px; }
+
+.form-group { margin-bottom: 18px; }
+.form-group label {
+  display: block; font-size: 0.8rem; font-weight: 600;
+  color: var(--ink); margin-bottom: 6px; letter-spacing: 0.3px;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%; padding: 11px 14px;
+  border: 1.5px solid var(--border); border-radius: 8px;
+  font-family: 'Instrument Sans', sans-serif; font-size: 0.88rem;
+  background: var(--paper); color: var(--ink);
+  transition: border-color .2s, background .2s;
+  outline: none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--blue); background: #fff;
+}
+.form-group textarea { resize: vertical; min-height: 80px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+/* File upload */
+.file-upload-area {
+  border: 2px dashed var(--border);
+  border-radius: 10px;
+  padding: 28px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+  background: var(--paper);
+  position: relative;
+}
+.file-upload-area:hover, .file-upload-area.drag-over {
+  border-color: var(--blue); background: #eef3ff;
+}
+.file-upload-area input[type="file"] {
+  position: absolute; inset: 0; opacity: 0; cursor: pointer;
+  width: 100%; height: 100%;
+}
+.upload-icon { font-size: 2rem; margin-bottom: 8px; }
+.upload-text { font-size: 0.82rem; color: var(--muted); }
+.upload-text strong { color: var(--blue); }
+.file-name-display {
+  margin-top: 10px; font-size: 0.8rem; color: var(--success);
+  font-weight: 600; display: none;
+}
+
+/* Payment toggle */
+.payment-toggle { display: flex; gap: 10px; }
+.pay-opt {
+  flex: 1; padding: 10px; border: 1.5px solid var(--border);
+  border-radius: 8px; text-align: center; cursor: pointer;
+  font-size: 0.82rem; font-weight: 600; color: var(--muted);
+  transition: all .2s;
+}
+.pay-opt.active { border-color: var(--blue); background: #eef3ff; color: var(--blue); }
+
+.btn-submit {
+  width: 100%; padding: 14px;
+  background: var(--red); color: #fff;
+  border: none; border-radius: 8px;
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem;
+  cursor: pointer; transition: transform .2s, box-shadow .2s;
+  margin-top: 6px;
+}
+.btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(214,60,47,0.4); }
+.btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+/* Progress bar */
+.upload-progress { display: none; margin-top: 12px; }
+.progress-bar-wrap { background: var(--border); border-radius: 4px; height: 6px; overflow: hidden; }
+.progress-bar-fill { height: 100%; background: var(--blue); width: 0%; transition: width .3s; border-radius: 4px; }
+.progress-text { font-size: 0.75rem; color: var(--muted); margin-top: 5px; }
+
+/* Success modal */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 999; opacity: 0; pointer-events: none; transition: opacity .3s;
+}
+.modal-overlay.show { opacity: 1; pointer-events: all; }
+.modal {
+  background: #fff; border-radius: 16px; padding: 44px 40px;
+  text-align: center; max-width: 420px; width: 90%;
+  transform: scale(0.9); transition: transform .3s;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.25);
+}
+.modal-overlay.show .modal { transform: scale(1); }
+.modal-icon { font-size: 3.5rem; margin-bottom: 16px; }
+.modal h3 { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 800; margin-bottom: 10px; }
+.modal p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 24px; }
+.order-id-badge {
+  background: var(--paper); border: 1px solid var(--border);
+  border-radius: 8px; padding: 12px 20px; margin-bottom: 24px;
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem;
+  letter-spacing: 2px; color: var(--ink);
+}
+.btn-close-modal {
+  background: var(--ink); color: #fff; border: none;
+  padding: 12px 32px; border-radius: 8px; cursor: pointer;
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem;
+}
+
+/* ── PRICING ── */
+.pricing { padding: 90px 7vw; background: var(--cream); }
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px; margin-top: 0;
+}
+.price-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 12px; padding: 24px 20px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.price-card-name {
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem;
+}
+.price-card-icon { font-size: 1.5rem; }
+.price-card-price { font-size: 1.4rem; font-weight: 800; color: var(--red); font-family: 'Syne', sans-serif; }
+.price-card-price small { font-size: 0.75rem; color: var(--muted); font-weight: 400; font-family: 'Instrument Sans', sans-serif; }
+.price-card-note { font-size: 0.78rem; color: var(--muted); }
+
+/* ── CONTACT ── */
+.contact { padding: 90px 7vw; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.contact-info h2 { font-family: 'Syne', sans-serif; font-size: clamp(1.6rem,3vw,2.4rem); font-weight: 800; letter-spacing: -1px; margin-bottom: 18px; }
+.contact-info p { color: var(--muted); line-height: 1.65; margin-bottom: 28px; }
+.contact-cards { display: flex; flex-direction: column; gap: 14px; }
+.contact-card {
+  display: flex; gap: 14px; align-items: flex-start;
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 10px; padding: 16px 18px;
+}
+.contact-card-icon { font-size: 1.4rem; flex-shrink: 0; }
+.contact-card-label { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); margin-bottom: 3px; }
+.contact-card-val { font-size: 0.9rem; font-weight: 600; color: var(--ink); }
+.map-placeholder {
+  background: var(--cream); border: 1px solid var(--border);
+  border-radius: 14px; height: 320px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: 3rem; gap: 12px;
+}
+.map-placeholder p { font-size: 0.85rem; color: var(--muted); font-family: 'Instrument Sans', sans-serif; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--ink); color: #777;
+  padding: 32px 7vw;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.8rem;
+}
+footer .logo { font-size: 1rem; }
+.footer-links { display: flex; gap: 20px; }
+.footer-links a { color: #555; text-decoration: none; transition: color .2s; }
+.footer-links a:hover { color: #fff; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .hero-left { padding: 60px 6vw; }
+  .order-grid { grid-template-columns: 1fr; gap: 40px; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  footer { flex-direction: column; gap: 16px; text-align: center; }
+  .form-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Quick<span>Print</span></div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#order">Order</a>
+    <a href="#contact">Contact</a>
+    <a href="#order" class="btn-order-nav">Place Order →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">● Open Now · Jhargram</div>
+    <h1>Fast Prints.<br><em>Zero</em> Hassle.<br>Delivered.</h1>
+    <p class="hero-sub">Upload your file online, choose your service, and pick it up when it's ready. Printing made effortless in Jhargram.</p>
+    <div class="hero-btns">
+      <a href="#order" class="btn-primary">Place Order Online</a>
+      <a href="#services" class="btn-secondary">View Services</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Orders Completed</div>
+      </div>
+      <div>
+        <div class="stat-num">30min</div>
+        <div class="stat-label">Avg. Ready Time</div>
+      </div>
+      <div>
+        <div class="stat-num">5★</div>
+        <div class="stat-label">Customer Rating</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="visual-header">
+        <div class="visual-dots"><span></span><span></span><span></span></div>
+        <div class="visual-title">Recent Orders</div>
+      </div>
+      <div class="visual-body">
+        <div class="visual-row">
+          <span class="service-icon">🖨️</span>
+          <span>B&W Print · 20 pages</span>
+          <span class="visual-status status-ready">Ready</span>
+        </div>
+        <div class="visual-row">
+          <span class="service-icon">🎨</span>
+          <span>Color Print · 5 pages</span>
+          <span class="visual-status status-processing">Processing</span>
+        </div>
+        <div class="visual-row">
+          <span class="service-icon">📚</span>
+          <span>Spiral Binding · 1 book</span>
+          <span class="visual-status status-ready">Ready</span>
+        </div>
+        <div class="visual-row">
+          <span class="service-icon">🔲</span>
+          <span>Lamination · A4</span>
+          <span class="visual-status status-processing">Processing</span>
+        </div>
+        <div class="visual-row">
+          <span class="service-icon">📄</span>
+          <span>Photocopy · 10 pages</span>
+          <span class="visual-status status-ready">Ready</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-header">
+    <div class="section-tag">Our Services</div>
+    <h2>Everything You Need<br>Under One Roof</h2>
+    <p>Professional print & copy services with quick turnaround</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-emoji">🖨️</span>
+      <div class="service-name">B&W Printing</div>
+      <div class="service-desc">High-quality black & white prints for documents, notes, assignments, and more.</div>
+      <div class="service-price">₹1 <small>/ page</small></div>
+    </div>
+    <div class="service-card">
+      <span class="service-emoji">🎨</span>
+      <div class="service-name">Color Printing</div>
+      <div class="service-desc">Vibrant full-color prints for photos, presentations, posters, and brochures.</div>
+      <div class="service-price">₹5 <small>/ page</small></div>
+    </div>
+    <div class="service-card">
+      <span class="service-emoji">🔲</span>
+      <div class="service-name">Lamination</div>
+      <div class="service-desc">Protect your important documents and ID cards with glossy or matte lamination.</div>
+      <div class="service-price">₹15 <small>/ sheet</small></div>
+    </div>
+    <div class="service-card">
+      <span class="service-emoji">📚</span>
+      <div class="service-name">Spiral Binding</div>
+      <div class="service-desc">Give your reports and projects a professional finish with spiral binding.</div>
+      <div class="service-price">₹40 <small>/ book</small></div>
+    </div>
+    <div class="service-card">
+      <span class="service-emoji">📄</span>
+      <div class="service-name">Photocopy</div>
+      <div class="service-desc">Fast and accurate photocopying of any document in any quantity.</div>
+      <div class="service-price">₹0.80 <small>/ page</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER SECTION -->
+<section class="order-section" id="order">
+  <div class="order-grid">
+    <div class="order-info">
+      <div class="section-tag">Online Order</div>
+      <h2>Order From<br>Anywhere</h2>
+      <p>Upload your file, fill in the details, and we'll have it ready for pickup. No need to stand in line!</p>
+      <div class="how-steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text">
+            <strong>Fill the form</strong>
+            <span>Enter your name, phone, and select the service you need.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text">
+            <strong>Upload your file</strong>
+            <span>Upload PDF, Word, JPG or any document directly from your phone or PC.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text">
+            <strong>Get confirmation</strong>
+            <span>We'll call you when your order is ready for pickup.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-text">
+            <strong>Pay & pickup</strong>
+            <span>Pay by Cash or UPI when you collect your order.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="order-form-wrap">
+      <div class="form-title">Place Your Order</div>
+      <div class="form-sub">Fill all fields · We'll call to confirm</div>
+
+      <div class="form-group">
+        <label>Full Name *</label>
+        <input type="text" id="fname" placeholder="Your name" required>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" id="fphone" placeholder="10-digit number" maxlength="10">
+        </div>
+        <div class="form-group">
+          <label>Service *</label>
+          <select id="fservice">
+            <option value="">Select service</option>
+            <option value="bw">B&W Print</option>
+            <option value="color">Color Print</option>
+            <option value="lamination">Lamination</option>
+            <option value="binding">Spiral Binding</option>
+            <option value="photocopy">Photocopy</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>No. of Copies *</label>
+          <input type="number" id="fcopies" placeholder="e.g. 10" min="1">
+        </div>
+        <div class="form-group">
+          <label>Paper Size</label>
+          <select id="fsize">
+            <option value="A4">A4 (Default)</option>
+            <option value="A3">A3</option>
+            <option value="Letter">Letter</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Upload File *</label>
+        <div class="file-upload-area" id="dropZone">
+          <input type="file" id="ffile" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.ppt,.pptx">
+          <div class="upload-icon">📁</div>
+          <div class="upload-text">
+            <strong>Click to upload</strong> or drag & drop<br>
+            PDF, Word, JPG, PNG, PPT accepted
+          </div>
+        </div>
+        <div class="file-name-display" id="fileDisplay">✓ File selected: <span id="fileName"></span></div>
+        <div class="upload-progress" id="uploadProgress">
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressBar"></div></div>
+          <div class="progress-text" id="progressText">Uploading...</div>
+        </div>
+        <!-- Drive link fallback -->
+        <div style="margin-top:10px; text-align:center; font-size:0.78rem; color:var(--muted);">— ya —</div>
+        <input type="url" id="fdrivelink" placeholder="🔗 Google Drive / any file link paste karo (optional)" style="margin-top:8px; width:100%; padding:10px 14px; border:1.5px solid var(--border); border-radius:8px; font-size:0.85rem; font-family:inherit; background:var(--paper); outline:none;">
+      </div>
+
+      <div class="form-group">
+        <label>Payment Method *</label>
+        <div class="payment-toggle">
+          <div class="pay-opt active" id="payCash" onclick="setPayment('cash')">💵 Cash on Pickup</div>
+          <div class="pay-opt" id="payUPI" onclick="setPayment('upi')">📱 UPI Payment</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Special Instructions</label>
+        <textarea id="fnotes" placeholder="e.g. Double-sided, glossy paper, urgent, etc."></textarea>
+      </div>
+
+      <button class="btn-submit" id="submitBtn" onclick="submitOrder()">
+        📤 Submit & Open WhatsApp →
+      </button>
+      <div style="text-align:center; margin-top:10px; font-size:0.75rem; color:var(--muted);">
+        Form submit hoga → WhatsApp automatically open hoga order details ke saath
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="section-header">
+    <div class="section-tag">Pricing</div>
+    <h2>Simple, Transparent<br>Pricing</h2>
+    <p>No hidden charges. What you see is what you pay.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="price-card-icon">🖨️</div>
+      <div class="price-card-name">B&W Print</div>
+      <div class="price-card-price">₹1 <small>/ page</small></div>
+      <div class="price-card-note">A4 size, laser quality</div>
+    </div>
+    <div class="price-card">
+      <div class="price-card-icon">🎨</div>
+      <div class="price-card-name">Color Print</div>
+      <div class="price-card-price">₹5 <small>/ page</small></div>
+      <div class="price-card-note">Vibrant & sharp colors</div>
+    </div>
+    <div class="price-card">
+      <div class="price-card-icon">🔲</div>
+      <div class="price-card-name">Lamination</div>
+      <div class="price-card-price">₹15 <small>/ sheet</small></div>
+      <div class="price-card-note">Glossy or matte finish</div>
+    </div>
+    <div class="price-card">
+      <div class="price-card-icon">📚</div>
+      <div class="price-card-name">Spiral Binding</div>
+      <div class="price-card-price">₹40 <small>/ book</small></div>
+      <div class="price-card-note">With front/back cover</div>
+    </div>
+    <div class="price-card">
+      <div class="price-card-icon">📄</div>
+      <div class="price-card-name">Photocopy</div>
+      <div class="price-card-price">₹0.80 <small>/ page</small></div>
+      <div class="price-card-note">Any document, any quantity</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="section-tag">Find Us</div>
+      <h2>Visit Us in<br>Jhargram</h2>
+      <p>Walk in anytime during working hours or place your order online and pick it up at your convenience.</p>
+      <div class="contact-cards">
+        <div class="contact-card">
+          <div class="contact-card-icon">📍</div>
+          <div>
+            <div class="contact-card-label">Address</div>
+            <div class="contact-card-val">Main Road, Jhargram, West Bengal</div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">📞</div>
+          <div>
+            <div class="contact-card-label">Phone</div>
+            <div class="contact-card-val">+91 98765 43210</div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">🕐</div>
+          <div>
+            <div class="contact-card-label">Working Hours</div>
+            <div class="contact-card-val">Mon–Sat · 9:00 AM – 8:00 PM</div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">💳</div>
+          <div>
+            <div class="contact-card-label">Payment</div>
+            <div class="contact-card-val">Cash & UPI Accepted</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="map-placeholder">
+      <span>🗺️</span>
+      <p>Google Maps integration here<br><small>Add your embed link</small></p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Quick<span style="color:var(--red)">Print</span></div>
+  <div>© 2025 QuickPrint Jhargram. All rights reserved.</div>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#order">Order</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal">
+    <div class="modal-icon">✅</div>
+    <h3>Order Details Ready!</h3>
+    <p>Tumhara order number generate ho gaya. Ab <strong>2 steps</strong> follow karo:</p>
+    <div class="order-id-badge" id="orderIdBadge">ORDER #QP-0000</div>
+
+    <!-- Step 1: Send file on WhatsApp -->
+    <div style="background:#e7f9ef; border:1px solid #a8dfc0; border-radius:10px; padding:16px; margin-bottom:14px; text-align:left;">
+      <div style="font-weight:700; font-size:0.88rem; color:#1a6f3c; margin-bottom:6px;">📎 Step 1 — File bhejo WhatsApp pe</div>
+      <div style="font-size:0.8rem; color:#3a6649; margin-bottom:10px;">Apna file directly WhatsApp pe attach karke bhejo</div>
+      <button onclick="openWhatsAppFile()" style="width:100%; background:#25D366; color:#fff; border:none; padding:11px; border-radius:8px; font-weight:700; font-size:0.88rem; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp pe File Bhejo
+      </button>
+    </div>
+
+    <!-- Step 2: Send order details -->
+    <div style="background:#eef3ff; border:1px solid #b3c6f5; border-radius:10px; padding:16px; margin-bottom:20px; text-align:left;">
+      <div style="font-weight:700; font-size:0.88rem; color:#1a3a8a; margin-bottom:6px;">📋 Step 2 — Order details bhejo</div>
+      <div style="font-size:0.8rem; color:#3a4d7a; margin-bottom:10px;">Order summary automatically WhatsApp pe jayegi</div>
+      <button onclick="openWhatsAppOrder()" style="width:100%; background:#1a56cc; color:#fff; border:none; padding:11px; border-radius:8px; font-weight:700; font-size:0.88rem; cursor:pointer;">
+        📩 Order Details WhatsApp pe Bhejo
+      </button>
+    </div>
+
+    <p style="font-size:0.78rem;color:var(--muted);margin-bottom:20px;">Payment: <strong id="paymentMethodDisplay">Cash on Pickup</strong></p>
+    <button class="btn-close-modal" onclick="closeModal()">Done ✓</button>
+  </div>
+</div>
+
+<script>
+const WHATSAPP_NUMBER = '918250262614';
+let selectedPayment = 'cash';
+let uploadedFile = null;
+let currentOrderId = '';
+let currentOrderData = {};
+
+// File upload handling
+const fileInput = document.getElementById('ffile');
+const dropZone = document.getElementById('dropZone');
+const fileDisplay = document.getElementById('fileDisplay');
+const fileNameSpan = document.getElementById('fileName');
+
+fileInput.addEventListener('change', function() {
+  if (this.files[0]) {
+    uploadedFile = this.files[0];
+    fileNameSpan.textContent = this.files[0].name;
+    fileDisplay.style.display = 'block';
+  }
+});
+
+dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+dropZone.addEventListener('drop', e => {
+  e.preventDefault(); dropZone.classList.remove('drag-over');
+  if (e.dataTransfer.files[0]) {
+    fileInput.files = e.dataTransfer.files;
+    uploadedFile = e.dataTransfer.files[0];
+    fileNameSpan.textContent = e.dataTransfer.files[0].name;
+    fileDisplay.style.display = 'block';
+  }
+});
+
+function setPayment(type) {
+  selectedPayment = type;
+  document.getElementById('payCash').classList.toggle('active', type === 'cash');
+  document.getElementById('payUPI').classList.toggle('active', type === 'upi');
+}
+
+function generateOrderId() {
+  return 'QP-' + Math.floor(1000 + Math.random() * 9000);
+}
+
+const serviceNames = {
+  bw: 'B&W Print',
+  color: 'Color Print',
+  lamination: 'Lamination',
+  binding: 'Spiral Binding',
+  photocopy: 'Photocopy'
+};
+
+function simulateUpload(callback) {
+  const progress = document.getElementById('uploadProgress');
+  const bar = document.getElementById('progressBar');
+  const text = document.getElementById('progressText');
+  progress.style.display = 'block';
+  let pct = 0;
+  const interval = setInterval(() => {
+    pct += Math.random() * 25;
+    if (pct >= 100) {
+      pct = 100; clearInterval(interval);
+      text.textContent = '✓ Ready!';
+      setTimeout(callback, 300);
+    }
+    bar.style.width = pct + '%';
+    text.textContent = 'Processing... ' + Math.floor(pct) + '%';
+  }, 150);
+}
+
+function submitOrder() {
+  const name = document.getElementById('fname').value.trim();
+  const phone = document.getElementById('fphone').value.trim();
+  const service = document.getElementById('fservice').value;
+  const copies = document.getElementById('fcopies').value;
+  const size = document.getElementById('fsize').value;
+  const notes = document.getElementById('fnotes').value.trim();
+  const driveLink = document.getElementById('fdrivelink').value.trim();
+
+  if (!name) { alert('Naam enter karo.'); return; }
+  if (!phone || phone.length < 10) { alert('Valid 10-digit phone number enter karo.'); return; }
+  if (!service) { alert('Service select karo.'); return; }
+  if (!copies || copies < 1) { alert('Copies ki quantity enter karo.'); return; }
+  if (!uploadedFile && !driveLink) { alert('File upload karo ya Drive link paste karo.'); return; }
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.textContent = '⏳ Processing...';
+
+  currentOrderId = generateOrderId();
+  currentOrderData = { name, phone, service, copies, size, notes, driveLink, payment: selectedPayment };
+
+  simulateUpload(() => {
+    document.getElementById('orderIdBadge').textContent = 'ORDER #' + currentOrderId;
+    document.getElementById('paymentMethodDisplay').textContent =
+      selectedPayment === 'cash' ? 'Cash on Pickup' : 'UPI Payment';
+    document.getElementById('successModal').classList.add('show');
+    btn.disabled = false;
+    btn.textContent = '📤 Submit & Open WhatsApp →';
+  });
+}
+
+function buildWhatsAppMessage() {
+  const d = currentOrderData;
+  const svcName = serviceNames[d.service] || d.service;
+  const payLabel = d.payment === 'cash' ? 'Cash on Pickup' : 'UPI Payment';
+  const fileInfo = d.driveLink ? `🔗 File Link: ${d.driveLink}` : `📎 File: ${uploadedFile ? uploadedFile.name : 'Attached separately'}`;
+
+  const msg =
+`🆕 *NEW ORDER — QuickPrint Jhargram*
+━━━━━━━━━━━━━━━━━━━
+🔖 Order ID: *${currentOrderId}*
+👤 Name: ${d.name}
+📞 Phone: ${d.phone}
+━━━━━━━━━━━━━━━━━━━
+🛎️ Service: *${svcName}*
+📋 Copies: ${d.copies}
+📐 Paper Size: ${d.size}
+💳 Payment: ${payLabel}
+${fileInfo}
+${d.notes ? `📝 Notes: ${d.notes}` : ''}
+━━━━━━━━━━━━━━━━━━━
+⏰ ${new Date().toLocaleString('en-IN', {timeZone:'Asia/Kolkata'})}`;
+
+  return encodeURIComponent(msg);
+}
+
+// Step 1: Open WhatsApp to send FILE
+function openWhatsAppFile() {
+  const msg = encodeURIComponent(
+    `📎 *File for Order #${currentOrderId}*\nName: ${currentOrderData.name}\nService: ${serviceNames[currentOrderData.service]}\n\n(Yeh message ke saath apna file attach karein)`
+  );
+  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+  window.open(url, '_blank');
+}
+
+// Step 2: Send full order details
+function openWhatsAppOrder() {
+  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${buildWhatsAppMessage()}`;
+  window.open(url, '_blank');
+}
+
+function closeModal() {
+  document.getElementById('successModal').classList.remove('show');
+  document.getElementById('fname').value = '';
+  document.getElementById('fphone').value = '';
+  document.getElementById('fservice').value = '';
+  document.getElementById('fcopies').value = '';
+  document.getElementById('fnotes').value = '';
+  document.getElementById('fdrivelink').value = '';
+  document.getElementById('ffile').value = '';
+  document.getElementById('fileDisplay').style.display = 'none';
+  document.getElementById('uploadProgress').style.display = 'none';
+  document.getElementById('progressBar').style.width = '0%';
+  uploadedFile = null;
+  currentOrderId = '';
+  currentOrderData = {};
+}
+</script>
+</body>
+</html>
